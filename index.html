@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>First Meet Git</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        h2 { color: #333; }
+        ul { list-style: none; padding: 0; }
+        li { background: #f4f4f4; margin: 5px 0; padding: 10px; border-radius: 5px; font-size: 18px; }
+        li img { width: 30px; height: 30px; vertical-align: middle; margin-right: 10px; }
+        table { border-collapse: collapse; width: 100%; max-width: 600px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: left; }
+        th { background: #333; color: white; }
+        td img { width: 40px; height: 40px; border-radius: 5px; vertical-align: middle; margin-right: 8px; }
+    </style>
+</head>
+<body>
+    <h1>Food Menu</h1>
+
+    <h2>Food List (Array)</h2>
+    <ul id="foodList"></ul>
+
+    <h2>Food Database (Objects)</h2>
+    <table id="foodTable">
+        <thead>
+            <tr><th>ID</th><th>Name</th><th>Size</th><th>Price</th></tr>
+        </thead>
+        <tbody></tbody>
+    </table>
+
+    <script src="my-array.js"></script>
+    <script src="my-object.js"></script>
+    <script>
+        const foodImages = {
+            "Pizza": "🍕",
+            "Pad Thai": "🍜",
+            "Pad thai": "🍜",
+            "Sushi": "🍣"
+        };
+
+        // Display array
+        let list = document.getElementById("foodList");
+        food.forEach(item => {
+            let li = document.createElement("li");
+            let img = document.createElement("span");
+            img.textContent = foodImages[item] || "🍽️";
+            img.style.fontSize = "28px";
+            img.style.marginRight = "10px";
+            img.style.verticalAlign = "middle";
+            li.appendChild(img);
+            li.append(item);
+            list.appendChild(li);
+        });
+
+        // Display objects
+        let tbody = document.querySelector("#foodTable tbody");
+        fooddatabase.forEach(item => {
+            let tr = document.createElement("tr");
+            let emoji = foodImages[item.name] || "🍽️";
+            tr.innerHTML = `<td>${item.id}</td><td><span style="font-size:28px;vertical-align:middle;margin-right:8px">${emoji}</span>${item.name}</td><td>${item.size}</td><td>$${item.price}</td>`;
+            tbody.appendChild(tr);
+        });
+    </script>
+</body>
+</html>
